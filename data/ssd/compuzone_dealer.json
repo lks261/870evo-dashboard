@@ -3,42 +3,42 @@
     {
       "capacity": "250GB",
       "product_no": "755258",
-      "observed_at": "2026-11-30T01:03:02.099Z",
+      "observed_at": "2026-12-01T09:13:19.492Z",
       "sale_price_ex_vat_krw": 217273,
       "displayed_benefit_price_ex_vat_krw": 208182
     },
     {
       "capacity": "500GB",
       "product_no": "755259",
-      "observed_at": "2026-11-30T01:03:04.651Z",
+      "observed_at": "2026-12-01T09:13:22.056Z",
       "sale_price_ex_vat_krw": 320000,
-      "displayed_benefit_price_ex_vat_krw": 260409
+      "displayed_benefit_price_ex_vat_krw": 306364
     },
     {
       "capacity": "1TB",
       "product_no": "755257",
-      "observed_at": "2026-11-30T01:03:08.710Z",
+      "observed_at": "2026-12-01T09:13:24.627Z",
       "sale_price_ex_vat_krw": 450000,
-      "displayed_benefit_price_ex_vat_krw": 349773
+      "displayed_benefit_price_ex_vat_krw": 431818
     },
     {
       "capacity": "2TB",
       "product_no": "755256",
-      "observed_at": "2026-11-30T01:03:11.268Z",
+      "observed_at": "2026-12-01T09:13:27.175Z",
       "sale_price_ex_vat_krw": 1230000,
-      "displayed_benefit_price_ex_vat_krw": 967600
+      "displayed_benefit_price_ex_vat_krw": 1180000
     },
     {
       "capacity": "4TB",
       "product_no": "755255",
-      "observed_at": "2026-11-30T01:03:13.805Z",
+      "observed_at": "2026-12-01T09:13:29.721Z",
       "sale_price_ex_vat_krw": 2456364,
       "displayed_benefit_price_ex_vat_krw": 2357273
     },
     {
       "capacity": "8TB",
       "product_no": "1325879",
-      "observed_at": "2026-11-30T01:03:16.359Z",
+      "observed_at": "2026-12-01T09:13:32.268Z",
       "sale_price_ex_vat_krw": 4290909,
       "displayed_benefit_price_ex_vat_krw": 4119091
     }
