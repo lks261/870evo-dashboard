@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T16:46:36.375101+09:00",
-  "updated_at_display": "2026-11-30 16:46",
+  "updated_at": "2026-12-04T10:09:50.729887+09:00",
+  "updated_at_display": "2026-12-04 10:09",
   "items": [
     {
       "site": "다나와",
@@ -8,9 +8,9 @@
       "dimm_type": "RDIMM",
       "clock": "17000",
       "capacity": "16GB",
-      "price_krw": 237050,
+      "price_krw": 238200,
       "pcode": "3201268",
-      "matched_text": "1 위 16GB 14,816원/1GB 237,050원 8 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "1 위 16GB 14,888원/1GB 238,200원 8 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=3201268"
     },
     {
@@ -40,6 +40,17 @@
       "category": "RAM",
       "dimm_type": "RDIMM",
       "clock": "19200",
+      "capacity": "16GB",
+      "price_krw": 329990,
+      "pcode": "5448638",
+      "matched_text": "16GB 20,624원/1GB 329,990원 3 몰 VS상품비교에 추가 + VS상품비교",
+      "url": "https://prod.danawa.com/info/?pcode=5448638"
+    },
+    {
+      "site": "다나와",
+      "category": "RAM",
+      "dimm_type": "RDIMM",
+      "clock": "19200",
       "capacity": "32GB",
       "price_krw": 545000,
       "pcode": "5721713",
@@ -51,21 +62,10 @@
       "category": "RAM",
       "dimm_type": "RDIMM",
       "clock": "19200",
-      "capacity": "16GB",
-      "price_krw": 330000,
-      "pcode": "5448638",
-      "matched_text": "16GB 20,625원/1GB 330,000원 3 몰 VS상품비교에 추가 + VS상품비교",
-      "url": "https://prod.danawa.com/info/?pcode=5448638"
-    },
-    {
-      "site": "다나와",
-      "category": "RAM",
-      "dimm_type": "RDIMM",
-      "clock": "19200",
       "capacity": "8GB",
-      "price_krw": 175000,
+      "price_krw": 170000,
       "pcode": "5721454",
-      "matched_text": "2 위 8GB 21,875원/1GB 175,000원 4 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "2 위 8GB 21,250원/1GB 170,000원 4 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=5721454"
     },
     {
@@ -74,9 +74,9 @@
       "dimm_type": "RDIMM",
       "clock": "21300",
       "capacity": "16GB",
-      "price_krw": 266800,
+      "price_krw": 268100,
       "pcode": "6393108",
-      "matched_text": "1 위 16GB 16,675원/1GB 266,800원 5 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "1 위 16GB 16,756원/1GB 268,100원 5 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=6393108"
     },
     {
@@ -85,9 +85,9 @@
       "dimm_type": "RDIMM",
       "clock": "21300",
       "capacity": "32GB",
-      "price_krw": 515000,
+      "price_krw": 510000,
       "pcode": "10824564",
-      "matched_text": "2 위 32GB 16,094원/1GB 515,000원 8 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "2 위 32GB 15,938원/1GB 510,000원 8 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=10824564"
     },
     {
@@ -96,9 +96,9 @@
       "dimm_type": "RDIMM",
       "clock": "21300",
       "capacity": "8GB",
-      "price_krw": 195000,
+      "price_krw": 190000,
       "pcode": "11631620",
-      "matched_text": "8GB 24,375원/1GB 195,000원 4 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "8GB 23,750원/1GB 190,000원 4 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=11631620"
     },
     {
@@ -107,9 +107,9 @@
       "dimm_type": "RDIMM",
       "clock": "25600",
       "capacity": "64GB",
-      "price_krw": 1540000,
+      "price_krw": 1533990,
       "pcode": "13433147",
-      "matched_text": "2 위 64GB 24,063원/1GB 1,540,000원 20 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "2 위 64GB 23,969원/1GB 1,533,990원 20 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=13433147"
     },
     {
@@ -120,7 +120,7 @@
       "capacity": "32GB",
       "price_krw": 637000,
       "pcode": "13432970",
-      "matched_text": "1 위 32GB 19,906원/1GB 637,000원 28 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "1 위 32GB 19,906원/1GB 637,000원 27 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=13432970"
     },
     {
@@ -129,9 +129,9 @@
       "dimm_type": "RDIMM",
       "clock": "25600",
       "capacity": "16GB",
-      "price_krw": 395000,
+      "price_krw": 390000,
       "pcode": "13432766",
-      "matched_text": "16GB 24,688원/1GB 395,000원 6 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "16GB 24,375원/1GB 390,000원 6 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=13432766"
     },
     {
@@ -140,9 +140,9 @@
       "dimm_type": "RDIMM",
       "clock": "25600",
       "capacity": "8GB",
-      "price_krw": 230000,
+      "price_krw": 225000,
       "pcode": "15753614",
-      "matched_text": "8GB 28,750원/1GB 230,000원 4 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "8GB 28,125원/1GB 225,000원 4 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=15753614"
     },
     {
@@ -184,9 +184,9 @@
       "dimm_type": "EDIMM",
       "clock": "23400",
       "capacity": "32GB",
-      "price_krw": 1023000,
+      "price_krw": 1034000,
       "pcode": "15798590",
-      "matched_text": "1 위 32GB 31,969원/1GB 1,023,000원 3 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "1 위 32GB 32,313원/1GB 1,034,000원 3 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=15798590"
     },
     {
@@ -206,9 +206,9 @@
       "dimm_type": "EDIMM",
       "clock": "23400",
       "capacity": "8GB",
-      "price_krw": 235030,
+      "price_krw": 237560,
       "pcode": "13826867",
-      "matched_text": "2 위 8GB 29,379원/1GB 235,030원 2 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "2 위 8GB 29,695원/1GB 237,560원 2 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=13826867"
     },
     {
