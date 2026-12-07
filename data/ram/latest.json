@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T10:09:50.729887+09:00",
-  "updated_at_display": "2026-12-04 10:09",
+  "updated_at": "2026-12-07T17:22:02.395977+09:00",
+  "updated_at_display": "2026-12-07 17:22",
   "items": [
     {
       "site": "다나와",
@@ -19,9 +19,9 @@
       "dimm_type": "RDIMM",
       "clock": "17000",
       "capacity": "32GB",
-      "price_krw": 495000,
+      "price_krw": 490000,
       "pcode": "5383117",
-      "matched_text": "32GB 15,469원/1GB 495,000원 5 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "32GB 15,313원/1GB 490,000원 5 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=5383117"
     },
     {
@@ -52,9 +52,9 @@
       "dimm_type": "RDIMM",
       "clock": "19200",
       "capacity": "32GB",
-      "price_krw": 545000,
+      "price_krw": 540000,
       "pcode": "5721713",
-      "matched_text": "1 위 32GB 17,031원/1GB 545,000원 7 몰 VS상품비교에 추가 + VS상품비교",
+      "matched_text": "1 위 32GB 16,875원/1GB 540,000원 7 몰 VS상품비교에 추가 + VS상품비교",
       "url": "https://prod.danawa.com/info/?pcode=5721713"
     },
     {
