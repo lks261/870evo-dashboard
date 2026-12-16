@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>삼성 부품 가격 대시보드</title>
+<title>부품 단가 대시보드</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
@@ -192,26 +192,96 @@
     border-radius:8px; padding:10px 12px; margin-top:14px; line-height:1.5;}
   #tabpanel-inout .empty-note{color:#a9b6bb; font-size:13px; padding:24px; text-align:center;}
   #tabpanel-inout .inout-intro{ font-size:12.5px; color:var(--ink-soft); margin:0 0 16px; }
+
+  :root{
+    --canvas:#f5f6f7;
+    --ink:#20272d;
+    --ink-soft:#52616b;
+    --line:#dde3e7;
+    --teal-900:#213e48;
+    --teal-700:#2c5d6a;
+    --teal-100:#edf3f4;
+    --radius:10px;
+  }
+  body{padding:30px 22px 60px}
+  .wrap{max-width:1040px}
+  header{align-items:center;border-bottom:0;margin-bottom:8px;padding-bottom:12px}
+  header h1{margin:0;color:var(--ink);font-size:24px;letter-spacing:-.035em;line-height:1.3}
+  .ts{margin-top:0;font-size:12px}
+  .tabbar{gap:24px;margin:0 0 20px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tabbtn{
+    flex:0 0 auto;background:transparent;border:0;border-bottom:2px solid transparent;
+    border-radius:0;padding:10px 1px 11px;color:var(--ink-soft);font:inherit;font-size:13px;font-weight:600
+  }
+  .tabbtn:hover{color:var(--ink)}
+  .tabbtn.active{background:transparent;color:var(--teal-900);border-bottom-color:var(--teal-900)}
+  .card{border-radius:var(--radius);padding:20px;margin-bottom:16px}
+  .card h2{font-size:15px;color:var(--ink);letter-spacing:-.02em}
+  .price-table-wrap th{background:#f4f6f7;color:#384852}
+  .price-table-wrap th,.price-table-wrap td{border-left:0;border-right:0}
+  .price-table-wrap td{font-variant-numeric:tabular-nums}
+  .price-table-wrap .tag{border-radius:5px;padding:2px 6px;font-weight:600}
+  .tabbtn:focus-visible,.chart-range :is(button,input):focus-visible,
+  .chart-controls :is(select,summary,button):focus-visible{
+    outline:2px solid #246a83;outline-offset:2px
+  }
+  .chart-range{
+    gap:10px;padding:10px 12px;margin-bottom:16px;
+    border:1px solid #e6eaed;border-radius:8px;background:#fafbfc
+  }
+  .chart-range-row{column-gap:10px;row-gap:7px}
+  .chart-range-label{font-weight:600;margin:0}
+  .range-presets{
+    display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;
+    background:#eaf0f2;border-radius:7px
+  }
+  .chart-range button,.price-tools button{
+    appearance:none;min-height:30px;padding:4px 10px;border:1px solid var(--line);
+    border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer
+  }
+  .chart-range .range-presets button{border-color:transparent;background:transparent;color:var(--ink-soft)}
+  .chart-range .range-presets button:hover{background:#dfe8eb;color:var(--ink)}
+  .chart-range .range-presets button[aria-pressed=true]{
+    background:#fff;border-color:#d6e0e4;color:var(--teal-900)
+  }
+  .range-custom label{display:inline-flex;align-items:center;gap:6px}
+  .range-custom input,.chart-controls select,.capacity-filter summary{
+    min-height:32px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)
+  }
+  .range-custom input{color-scheme:light;padding:4px 7px;font-variant-numeric:tabular-nums}
+  .range-custom button[type=submit]:hover,.price-tools button:not(:disabled):hover{background:var(--teal-100)}
+  .price-tools button:disabled{opacity:.55;cursor:default}
+  @media(max-width:600px){
+    body{padding:20px 12px 40px}
+    header{gap:8px}
+    header h1{font-size:22px}
+    .refresh-area{text-align:left}
+    .tabbar{gap:18px}
+    .card{padding:14px}
+    .chart-range{padding:8px}
+    .range-presets button{padding-inline:7px}
+  }
+
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1 id="pageTitle">삼성 부품 가격 대시보드</h1>
-      <p id="pageDesc" style="display:none;"></p>
+      <h1>부품 단가 대시보드</h1>
     </div>
     <div class="refresh-area">
       <div class="ts" id="tsBox">불러오는 중...</div>
     </div>
   </header>
 
-  <div class="tabbar">
-    <button class="tabbtn active" data-tab="ssd">SSD</button>
-    <button class="tabbtn" data-tab="ram">서버 RAM</button>
-    <button class="tabbtn" data-tab="news">시장동향</button>
-    <button class="tabbtn" data-tab="inout">입출고</button>
-  </div>
+  <nav class="tabbar" aria-label="대시보드 메뉴">
+    <button type="button" class="tabbtn active" data-tab="ssd" aria-pressed="true">SSD</button>
+    <button type="button" class="tabbtn" data-tab="ram" aria-pressed="false">서버 RAM</button>
+    <button type="button" class="tabbtn" data-tab="news" aria-pressed="false">시장동향</button>
+    <button type="button" class="tabbtn" data-tab="inout" aria-pressed="false">입출고</button>
+  </nav>
 
   <!-- ===================== SSD 탭 ===================== -->
   <div class="tabpanel active" id="tabpanel-ssd">
@@ -238,12 +308,14 @@
       <form id="ssdChartRange" class="chart-range" aria-label="SSD 차트 조회 기간" novalidate>
         <div class="chart-range-row" role="group" aria-label="빠른 기간 선택">
           <span class="chart-range-label">조회 기간</span>
-          <button type="button" class="ghost small" data-range="1m" aria-pressed="false">1개월</button>
-          <button type="button" class="ghost small" data-range="3m" aria-pressed="false">최근 3개월</button>
-          <button type="button" class="ghost small" data-range="quarter" aria-pressed="false">이번 분기</button>
-          <button type="button" class="ghost small" data-range="all" aria-pressed="true">전체</button>
+          <div class="range-presets">
+            <button type="button" class="ghost small" data-range="1m" aria-pressed="false">1개월</button>
+            <button type="button" class="ghost small" data-range="3m" aria-pressed="false">최근 3개월</button>
+            <button type="button" class="ghost small" data-range="quarter" aria-pressed="false">이번 분기</button>
+            <button type="button" class="ghost small" data-range="all" aria-pressed="true">전체</button>
+          </div>
         </div>
-        <div class="chart-range-row">
+        <div class="chart-range-row range-custom">
           <label>시작일 <input type="date" name="from"></label>
           <label>종료일 <input type="date" name="to"></label>
           <button type="submit" class="ghost small">적용</button>
@@ -298,12 +370,14 @@
       <form id="ramChartRange" class="chart-range" aria-label="RAM 차트 조회 기간" novalidate>
         <div class="chart-range-row" role="group" aria-label="빠른 기간 선택">
           <span class="chart-range-label">조회 기간</span>
-          <button type="button" class="ghost small" data-range="1m" aria-pressed="false">1개월</button>
-          <button type="button" class="ghost small" data-range="3m" aria-pressed="false">최근 3개월</button>
-          <button type="button" class="ghost small" data-range="quarter" aria-pressed="false">이번 분기</button>
-          <button type="button" class="ghost small" data-range="all" aria-pressed="true">전체</button>
+          <div class="range-presets">
+            <button type="button" class="ghost small" data-range="1m" aria-pressed="false">1개월</button>
+            <button type="button" class="ghost small" data-range="3m" aria-pressed="false">최근 3개월</button>
+            <button type="button" class="ghost small" data-range="quarter" aria-pressed="false">이번 분기</button>
+            <button type="button" class="ghost small" data-range="all" aria-pressed="true">전체</button>
+          </div>
         </div>
-        <div class="chart-range-row">
+        <div class="chart-range-row range-custom">
           <label>시작일 <input type="date" name="from"></label>
           <label>종료일 <input type="date" name="to"></label>
           <button type="submit" class="ghost small">적용</button>
@@ -596,22 +670,17 @@ function renderTimestamp(latest){
 }
 
 // ============ 탭 전환 ============
-const TAB_META = {
-  ssd: { title: '삼성 870 EVO 가격 대시보드', desc: '' },
-  ram: { title: '삼성전자 서버용 DDR4 RAM 가격 대시보드', desc: '' },
-  news: { title: '시장동향', desc: '' },
-  inout: { title: '입출고 현황 리포트', desc: '' },
-};
 let ramLoaded = false;
 let newsLoaded = false;
 
 document.querySelectorAll('.tabbtn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     const tab = btn.dataset.tab;
-    document.querySelectorAll('.tabbtn').forEach(b=>b.classList.toggle('active', b===btn));
+    document.querySelectorAll('.tabbtn').forEach(b=>{
+      b.classList.toggle('active', b===btn);
+      b.setAttribute('aria-pressed',String(b===btn));
+    });
     document.querySelectorAll('.tabpanel').forEach(p=>p.classList.toggle('active', p.id === `tabpanel-${tab}`));
-    document.getElementById('pageTitle').textContent = TAB_META[tab].title;
-    document.getElementById('pageDesc').textContent = TAB_META[tab].desc;
     if(tab === 'ram' && !ramLoaded){ ramLoaded = true; loadAndRenderRAM(); }
     if(tab === 'news' && !newsLoaded){ newsLoaded = true; loadAndRenderNews(); }
     if(tab === 'news') renderTimestamp(window.__newsLatest || {});
@@ -701,7 +770,7 @@ function renderSSDTable(latest, history){
   });
   rememberTable('ssd',SSD_HEADERS,copies);
   el.innerHTML = rows.length ? `<div class="price-table-wrap"><table><thead><tr><th>용량</th><th>구분</th><th>${PRICE}</th><th>직전 수집 대비</th><th>상품</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
-    <p class="table-note">수집가 최저는 같은 용량의 다나와 정품·병행수입, 컴퓨존 정품 중 최신 가격이 2개 이상일 때 표시합니다. 컴퓨존은 공개 판매가 기준입니다. 딜러 혜택가는 상품 링크에서 확인하세요.</p>` :
+    <p class="table-note">수집가 최저는 같은 용량의 다나와 정품·병행수입, 컴퓨존 정품 중 최신 가격이 2개 이상일 때 표시합니다. 컴퓨존은 공개 판매가 기준입니다.</p>` :
     '<div class="empty">조건에 맞는 가격이 없습니다.</div>';
 }
 for(const id of ['ssdTableCap','ssdTableType']){
@@ -1938,6 +2007,5 @@ for(const kind of ['server','sec']){
 });
 
 </script>
-<script src="./compuzone-dealer.js" defer></script>
 </body>
 </html>
