@@ -18,11 +18,24 @@ UNIT_PRICE = re.compile(r"(?<!\d)[\d,]+\s*원\s*/\s*1\s*GB\b", re.I)
 TOTAL_PRICE = re.compile(r"(?<![\d,])([\d,]+)\s*원")
 SHIPPING_PRICE = re.compile(r"배송비\s*[:+]?\s*[\d,]+\s*원")
 CAPACITY = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)\s*(GB|TB)\b(?!\s*[x×+])", re.I)
+IPV4 = re.compile(r"\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b")
+_reported_forbidden_hosts = set()
 
 
 def fetch_html(url, params):
     response = requests.get(url, params=params, headers=HEADERS, timeout=20)
     print(f"[다나와 HTTP] {response.status_code} {response.url} ({len(response.content):,} bytes)")
+    host = urlsplit(response.url).hostname
+    if response.status_code == 403 and host not in _reported_forbidden_hosts:
+        _reported_forbidden_hosts.add(host)
+        for name in ("Server", "CF-Ray", "X-Request-ID", "X-Correlation-ID"):
+            if value := response.headers.get(name):
+                print(f"[다나와 403] {name}: {value[:200]!r}")
+        soup = BeautifulSoup(response.content[:16_384], "html.parser")
+        for element in soup(["script", "style"]):
+            element.decompose()
+        message = IPV4.sub("[IP]", soup.get_text(" ", strip=True))
+        print(f"[다나와 403 본문] {message[:1200]!r}")
     response.raise_for_status()
     return response.content
 
