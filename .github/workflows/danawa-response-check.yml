@@ -1,0 +1,47 @@
+name: 다나와 응답 진단
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests beautifulsoup4
+      - name: 다나와 검색 응답 확인
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python - <<'PY'
+          import re
+
+          import requests
+          from bs4 import BeautifulSoup
+
+          from danawa import HEADERS, SEARCH_URL
+
+          response = requests.get(
+              SEARCH_URL, params={"query": "870 EVO"}, headers=HEADERS, timeout=20
+          )
+          print(f"[다나와 진단] HTTP {response.status_code} · {len(response.content):,} bytes")
+          for name in ("Content-Type", "Server", "CF-Ray", "X-Request-ID", "X-Correlation-ID"):
+              if value := response.headers.get(name):
+                  print(f"[다나와 진단] {name}: {value[:200]!r}")
+          if response.status_code == 403:
+              soup = BeautifulSoup(response.content, "html.parser")
+              for element in soup(["script", "style"]):
+                  element.decompose()
+              message = soup.get_text(" ", strip=True)
+              message = re.sub(r"\b(?:[0-9]{1,3}\.){3}[0-9]{1,3}\b", "[IP]", message)
+              print(f"[다나와 403 본문] {message[:1200]!r}")
+          else:
+              print("[다나와 진단] 이번 실행에서는 403이 재현되지 않았습니다.")
+          PY
